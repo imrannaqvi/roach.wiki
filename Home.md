@@ -1,1 +1,1 @@
-Welcome to the roach wiki!
+[Initial Concepts](https://github.com/imrannaqvi/roach/wiki/Initial-Concept)
