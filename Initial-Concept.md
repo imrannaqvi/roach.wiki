@@ -11,5 +11,6 @@
 06. Highly configurable Agile Board like on in JIRA.
 
 
-Server-Side: Zend Framework 2, nodejs with sokets (suggestions required).
-Client-Side: angularjs (most probably), backbonejs (suggestions required)
+**Server-Side:** Zend Framework 2 (service manager and rbac), nodejs with sokets (suggestions required).
+
+**Client-Side:** angularjs (most probably), backbonejs (suggestions required).
