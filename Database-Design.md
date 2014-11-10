@@ -103,8 +103,8 @@ Task workflow contains different status of task and actions that can be taken on
 
 2. Field named 'uolu' in any table is user of last update of that record and a is foreign key to users tables primary key.
 
-3. Field named 'toc' in any table is time of creation for that record.
+3. Field named 'toc' in any table is time of creation for that record. Default value for insertion is current date time.
 
-4. Field named 'tolu' in any table is time of last update for that record.
+4. Field named 'tolu' in any table is time of last update for that record. Default value for insertion is current date time and current date time on record update. 
 
 5. Field named 'parent_id' in any table is used to self join with itself.
