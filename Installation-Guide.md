@@ -1,44 +1,65 @@
 Setup VM:
 ---------
-01 - Download VM build of turnkeylinux from http://www.turnkeylinux.org/lampstack (turnkey-lamp-x.x-amd64-vmdk.zip) and unzip to a local directory.
+01 - Download Ubuntu Server from http://www.ubuntu.com/download/alternative-downloads. (I am using ubuntu-12.04.5-server-amd64.iso for purpose of this guide.)
 02 - Download VMWare player from https://my.vmware.com/web/vmware/downloads and install.
-03 - Open VMWare player and select option to open a virtual machine.
-04 - Browse and select unzipped vmdk file of tunkeylinux.
-05 - Double-click the newly created virtual machine to fire it up.
-06 - On first start up it will ask few important things like
-  - password for root account.
-  - password for mysql root user.
-  - turnkey backup and dynamic dns.
-  - security updates 
-07 - after everything is setup properly, it will show you a configuration console with different information. We only need the ip address of machine for ssh access.
-08 - Open a command line in windows and try to ping the vm ip address, it SHOULD BE accessible to proceed further.
-09 - Now if you want, you can close the annoying vmware window by executing "taskkill /IM vmplayer.exe /F" in windows command line.
-10 - Now get putty and login to vm ssh.
+   - Use VMware Player v 7 to avoid any problems with WMware Tools.
+03 - Open VMWare player and select option to "Create a new Virtual Machine".
+04 - Browse and select ubuntu iso, click next to start the installation process.
 
-Upgrade:
---------
-01 - apt-get update, apt-get upgrade, apt-get dist-upgrade
-	- If you get these errors
-		Err http://security.debian.org wheezy/updates Release.gpg
-			Could not resolve 'security.debian.org'
-		Err http://ftp.debian.org wheezy Release.gpg
-			Could not resolve 'ftp.debian.org'
-		Err http://ftp.debian.org wheezy-updates Release.gpg
-			Could not resolve 'ftp.debian.org'
-	- got to this guid and resolve this issue 
-		http://nadiar.info/2014/07/solve-could-not-resolve-security-debian-org-dns-hostname-problem/
+Update apt sources.list:
+------------------------
+cd /etc/apt
+sudo cp sources.list sources.list.old
+sudo cp sources.list sources.list.tmp
+sed 's/ubuntuarchive.hnsdc.com/us.archive.ubuntu.com/' sources.list.tmp | sudo tee sources.list
+sudo rm sources.list.tmp
+
+sudo rm /var/lib/apt/lists/partial/*
+sudo rmdir /var/lib/apt/lists/partial/
+sudo rm /var/lib/apt/lists/*
+
+sources:
+http://askubuntu.com/questions/208037/some-index-files-failed-to-download-while-updating
+http://askubuntu.com/questions/41605/trouble-downloading-packages-list-due-to-a-hash-sum-mismatch-error
+
+Update and Upgrade apt:
+-----------------------
+sudo apt-get -y update
+sudo apt-get -y upgrade
+
+Enable SSH:
+-----------
+(optional to access using putty)
+sudo apt-get install -y openssh-server
+
+sources:
+https://www.liberiangeek.net/2012/03/enable-ssh-secure-shell-in-ubuntu-12-04-precise-pangolin/
+
 
 Install VMWare Tools:
----------------------		
+---------------------
+(optional to share source code directories from windows)
+01 - Click on VMware > Player > Manage > Reinstall VMware Tools and wait until you get success message on bottom of screen.
+02 - Now Execute all the following commands one by one.
+sudo apt-get -y install linux-headers-server build-essential
+sudo mkdir -p /media/cdrom
+sudo mount /dev/cdrom /media/cdrom
+cd /media/cdrom
+sudo cp VM*.tar.gz /tmp
+sudo umount /media/cdrom
+cd /tmp
+sudo tar xzvf VM*.tar.gz
+cd vmware-tools-distrib
+sudo mkdir -p /usr/lib64
+sudo ./vmware-install.pl -d
+sudo reboot
+03 - After reboot check if process was successful. If this command is not returning anything then previous steps were not successful.
+sudo lsmod | grep vmhgfs
 
-Share Folder b/w Host (Windows) and Guest (Debian Linux)
--------------------------------------------------------:
-01 - Open VM Machine setting from VMWare, go to 'Options' tab and select 'Shared Folders'.
-02 - Select to 'Always enabled' option from folder sharing options from right-side panel.
-03 - Click on 'Add' button from folder list and follow wizard to add you project directory.
-04 - You SHOLD BE able to access this shared directory from 
+04 - 
 
 
 
-http://www.turnkeylinux.org/forum/support/20110625/vmware-workstation-vmhgfs-mount-shared-folders-host
-http://www.wingfoss.com/content/how-to-install-vmware-tools-on-debian-ubuntu-centos
+sources:
+http://community.spiceworks.com/how_to/show/39871-how-to-install-vmware-tools-v5-on-ubuntu-12-04-lts-server-and-12-10-server
+
