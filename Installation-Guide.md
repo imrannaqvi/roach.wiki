@@ -1,18 +1,17 @@
-Setup VM:
----------
-01 - Download Ubuntu Server from http://www.ubuntu.com/download/alternative-downloads. (I am using ubuntu-12.04.5-server-amd64.iso for purpose of this guide.)
-02 - Download VMWare player from https://my.vmware.com/web/vmware/downloads and install.
+## Setup VM:
+1. Download Ubuntu Server from http://www.ubuntu.com/download/alternative-downloads.  
+(I am using ubuntu-12.04.5-server-amd64.iso for purpose of this guide.)
+2. Download VMWare player from https://my.vmware.com/web/vmware/downloads and install.
    - Use VMware Player v 7 to avoid any problems with WMware Tools.
-03 - Open VMWare player and select option to "Create a new Virtual Machine".
-04 - Browse and select ubuntu iso, click next to start the installation process.
+3. Open VMWare player and select option to "Create a new Virtual Machine".
+4. Browse and select ubuntu iso, click next to start the installation process.
 
-Update apt sources.list:
-------------------------
-cd /etc/apt
-sudo cp sources.list sources.list.old
-sudo cp sources.list sources.list.tmp
-sed 's/ubuntuarchive.hnsdc.com/us.archive.ubuntu.com/' sources.list.tmp | sudo tee sources.list
-sudo rm sources.list.tmp
+## Update apt sources.list:
+cd /etc/apt  
+sudo cp sources.list sources.list.old  
+sudo cp sources.list sources.list.tmp  
+sed 's/ubuntuarchive.hnsdc.com/us.archive.ubuntu.com/' sources.list.tmp | sudo tee sources.list  
+sudo rm sources.list.tmp  
 
 sudo rm /var/lib/apt/lists/partial/*
 sudo rmdir /var/lib/apt/lists/partial/
