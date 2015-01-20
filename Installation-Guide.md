@@ -54,3 +54,26 @@ Optional to share source code directories from windows.
 #### sources:  
 http://community.spiceworks.com/how_to/show/39871-how-to-install-vmware-tools-v5-on-ubuntu-12-04-lts-server-and-12-10-server
 
+
+### Install LAMP Stack:  
+1. Install Apache  
+`sudo apt-get -y install apache2`  
+2. Install PHP  
+`sudo apt-get -y install php5 libapache2-mod-php5`  
+3. Install MySQL 5.6.x  
+`sudo apt-get -y install software-properties-common`  
+`sudo apt-get install python-software-properties`  
+`sudo add-apt-repository -y ppa:ondrej/mysql-5.6`  
+`sudo apt-get update`  
+`sudo apt-get -y install mysql-server`  
+`sudo apt-get install libapache2-mod-auth-mysql php5-mysql`  
+4. If everything went well, this code should return mysql version, ensuring that php and mysql was installed fine.
+`php -r 'echo "\n\n".mysql_get_server_info()."\n\n\n";'`  
+
+#### Note:  
+roach requires mysql-server >= 5.6.x 
+
+#### sources:  
+http://askubuntu.com/questions/34/whats-the-easiest-way-to-set-up-a-lamp-stack  
+http://askubuntu.com/questions/422612/installing-mysql-5-6-using-ppa  
+http://askubuntu.com/questions/38021/how-to-add-a-ppa-on-a-server  
