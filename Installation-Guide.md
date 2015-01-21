@@ -54,7 +54,6 @@ Optional to share source code directories from windows.
 #### sources:  
 http://community.spiceworks.com/how_to/show/39871-how-to-install-vmware-tools-v5-on-ubuntu-12-04-lts-server-and-12-10-server
 
-
 ### Install LAMP Stack:  
 1. Install Apache  
 `sudo apt-get -y install apache2`  
@@ -77,3 +76,81 @@ roach requires mysql-server >= 5.6.x
 http://askubuntu.com/questions/34/whats-the-easiest-way-to-set-up-a-lamp-stack  
 http://askubuntu.com/questions/422612/installing-mysql-5-6-using-ppa  
 http://askubuntu.com/questions/38021/how-to-add-a-ppa-on-a-server  
+
+
+### Install Node and npm: bower and git:  
+`sudo add-apt-repository ppa:chris-lea/node.js`  
+`sudo apt-get update`  
+`sudo apt-get install nodejs`  
+
+### Install Bower and Git:  
+`sudo npm install bower -g`  
+`sudo apt-get install git-core`  
+
+### Install curl:
+`sudo apt-get install curl`  
+
+#### sources:  
+http://stevenlu.com/posts/2014/04/05/installing-nodejs-on-ubuntu/
+https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-12-04
+
+
+
+### Share project code with VM:
+1. In windows 7, clone the repo to d:/work/roach. (i am using tortoisegit)
+2. In VMware Player, go to Virtual Machine settings > Options > Shared Folders.
+3. Set Folder Sharing to "Always Enabled" and add project folder in bellow shares list. (keep the share name as folder name)
+4. Now in virtual machine, you should be able to see the newly shared folder under `/mnt/hgfs`.  
+`cd /mnt/hgfs`  
+`ls`  
+
+### Add Virtual Host in Apache:
+1. Go to Apache sites directory.  
+`cd /etc/apache2/sites-available`  
+2. Create new file for roach.  
+`sudo nano roach`  
+3. Add following code here in editor.  
+```
+<VirtualHost *:80>
+	ServerName dev.roach.org
+	DocumentRoot /mnt/hgfs/roach/public/
+	SetEnv APPLICATION_ENV dev
+	Alias /api /mnt/hgfs/roach/zend/public/
+</VirtualHost>
+```   
+4. Save and confirm.  
+5. Enable newly created virtual host in Apache.  
+`sudo a2ensite roach`  
+6. Enable mod rewrite  
+`sudo a2enmod rewrite`  
+7. Restart Apache  
+`service apache2 reload`  
+8. Get ip address of virtual machine using `ifconfig` command.  
+9. Go to windows and open hosts file in notepad (start notepad as administrator).  
+`C:\Windows\System32\drivers\etc\hots`  
+10. At the end add entry for dev.roach.org  
+`[virtual machine ip address] dev.roach.org`  
+11. Open dev.roach.org in your browser and you should be able to see the home page.  
+
+### Install code dependencies:
+1. JavaScript dependencies.
+`cd /mnt/hgfs/roach/public`  
+`bower intall`  
+2. PHP dependencies.
+`cd /mnt/hgfs/roach/zend`
+`curl -sS https://getcomposer.org/installer | php`  
+`php composer.phar install`  
+
+### Install database:
+1. Go to scripts directory in source code and login to mysql
+`cd /mnt/hgfs/roach/scripts`  
+`mysql -u root -p`  
+2. Now execute following commands to create new database and import the database structure.
+`create database roach;`  
+`use roach;`  
+`source roach.sql;`  
+3. Create initial user. username: root, password: root
+`insert into user values(null, 'root', null, 'root', 'root@roach.org', md5('root'), null, 'active', null, null, null, null, null, null);`  
+`quit`  
+
+
