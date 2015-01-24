@@ -133,11 +133,11 @@ https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-12
 11. Open dev.roach.org in your browser and you should be able to see the home page.  
 
 ### Install code dependencies:
-1. JavaScript dependencies.
+1. JavaScript dependencies.  
 `cd /mnt/hgfs/roach/public`  
 `bower intall`  
-2. PHP dependencies.
-`cd /mnt/hgfs/roach/zend`
+2. PHP dependencies.  
+`cd /mnt/hgfs/roach/zend`  
 `curl -sS https://getcomposer.org/installer | php`  
 `php composer.phar install`  
 
