@@ -142,7 +142,7 @@ https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-12
 `php composer.phar install`  
 
 ### Install database:
-1. Go to scripts directory in source code and login to mysql
+1. Go to scripts directory in source code and login to mysql  
 `cd /mnt/hgfs/roach/scripts`  
 `mysql -u root -p`  
 2. Now execute following commands to create new database and import the database structure.
