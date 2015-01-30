@@ -135,7 +135,7 @@ https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-12
 ### Install code dependencies:
 1. JavaScript dependencies.  
 `cd /mnt/hgfs/roach/public`  
-`bower intall`  
+`bower install`  
 2. PHP dependencies.  
 `cd /mnt/hgfs/roach/zend`  
 `curl -sS https://getcomposer.org/installer | php`  
