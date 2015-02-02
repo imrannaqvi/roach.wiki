@@ -152,5 +152,5 @@ https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-12
 3. Create initial user. username: root, password: root
 `insert into user values(null, 'root', null, 'root', 'root@roach.org', md5('root'), null, 'active', null, null, null, null, null, null);`  
 `quit`  
-
+4. Copy `roach/zend/config/autoload/local.php.dist` to `roach/zend/config/autoload/local.php` and add mysql username/password.
 
