@@ -130,7 +130,7 @@ https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-12
 6. Enable mod rewrite  
 `sudo a2enmod rewrite`  
 7. Restart Apache  
-`service apache2 reload`  
+`sudo service apache2 reload`  
 8. Get ip address of virtual machine using `ifconfig` command.  
 9. Go to windows and open hosts file in notepad (start notepad as administrator).  
 `C:\Windows\System32\drivers\etc\hots`  
