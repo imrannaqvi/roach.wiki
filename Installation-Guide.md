@@ -58,7 +58,13 @@ http://community.spiceworks.com/how_to/show/39871-how-to-install-vmware-tools-v5
 1. Install Apache  
 `sudo apt-get -y install apache2`  
 2. Install PHP  
-`sudo apt-get -y install php5 libapache2-mod-php5`  
+`sudo apt-get -y install php5 libapache2-mod-php5`
+if need to update at latest stable version then follow undermentioned:-
+> `sudo add-apt-repository ppa:ondrej/php5`
+> `sudo apt-get update`
+> `sudo apt-get install php5`
+> `php5 -v`
+Source:- http://stackoverflow.com/questions/14936934/how-to-install-php-5-3-14-ubuntu-12-10
 3. Install MySQL 5.6.x  
 `sudo apt-get -y install software-properties-common`  
 `sudo apt-get install python-software-properties`  
@@ -153,4 +159,3 @@ https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-12
 `insert into user values(null, 'root', null, 'root', 'root@roach.org', md5('root'), null, 'active', null, null, null, null, null, null);`  
 `quit`  
 4. Copy `roach/zend/config/autoload/local.php.dist` to `roach/zend/config/autoload/local.php` and add mysql username/password.
-
