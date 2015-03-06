@@ -61,10 +61,10 @@ http://community.spiceworks.com/how_to/show/39871-how-to-install-vmware-tools-v5
 `sudo apt-get -y install php5 libapache2-mod-php5`
  
 if need to update at latest stable version then follow undermentioned:-
-`sudo add-apt-repository ppa:ondrej/php5`
-`sudo apt-get update`
-`sudo apt-get install php5`
-`php5 -v`
+`sudo add-apt-repository ppa:ondrej/php5`  
+`sudo apt-get update`  
+`sudo apt-get install php5`  
+`php5 -v`  
 
 Source:- http://stackoverflow.com/questions/14936934/how-to-install-php-5-3-14-ubuntu-12-10
 
