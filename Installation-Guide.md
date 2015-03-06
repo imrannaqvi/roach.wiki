@@ -67,6 +67,7 @@ if need to update at latest stable version then follow undermentioned:-
 `php5 -v`
 
 Source:- http://stackoverflow.com/questions/14936934/how-to-install-php-5-3-14-ubuntu-12-10
+
 3. Install MySQL 5.6.x  
 `sudo apt-get -y install software-properties-common`  
 `sudo apt-get install python-software-properties`  
