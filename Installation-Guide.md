@@ -116,7 +116,7 @@ https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-12
 	ServerName dev.roach.org
 	DocumentRoot /mnt/hgfs/roach/public/
 	SetEnv APPLICATION_ENV dev
-        DirectoryIndex index.html index.php
+	DirectoryIndex index.html index.php
 	Alias /api /mnt/hgfs/roach/zend/public/
 </VirtualHost>
 ```   
