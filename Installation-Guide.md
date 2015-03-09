@@ -164,3 +164,7 @@ https://www.digitalocean.com/community/tutorials/how-to-install-git-on-ubuntu-12
 `sudo apt-get install php5`  
 `php5 -v`  
 Source:- http://stackoverflow.com/questions/14936934/how-to-install-php-5-3-14-ubuntu-12-10
+
+#Php files gives save as dialog instead of run php files  
+`sudo apt-get install libapache2-mod-php5`  
+Source:- http://www.howtogeek.com/howto/ubuntu/installing-php5-and-apache-on-ubuntu/
